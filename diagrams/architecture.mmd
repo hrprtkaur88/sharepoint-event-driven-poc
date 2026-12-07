@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph ONPREM["On-Premises Boundary"]
+    SP["SharePoint Server\nList item created / modified"]
+    EP["Custom Event Publisher\n(C# Event Receiver/Service)"]
+    CFG["Onboarding Config\n(list / web / template scopes)"]
+    SP --> EP
+    CFG --> EP
+  end
+
+  subgraph AZ["Azure Boundary"]
+    SB["Azure Service Bus Queue\nDurable buffer + retries + DLQ"]
+    LA["Logic App Standard\nService Bus peek-lock trigger"]
+    BP["Business Processing\n(Email / API / downstream systems)"]
+    AI["Application Insights + Log Analytics"]
+    DLQ["Dead-letter queue"]
+  end
+
+  EP -->|"Entra ID app + certificate\nRBAC: Data Sender"| SB
+  SB --> LA
+  LA --> BP
+  SB --> DLQ
+  LA --> AI
+  EP --> AI
+
+  GW["On-prem Data Gateway\n(retained only for other dependencies)"]
+  GW -. optional .-> LA

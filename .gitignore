@@ -1,0 +1,15 @@
+# Build artifacts
+bin/
+obj/
+
+# Local logs and dumps
+files/
+*.zip
+*.log
+
+# Local environment/editor noise
+.vscode/
+.idea/
+Thumbs.db
+*.user
+*.suo

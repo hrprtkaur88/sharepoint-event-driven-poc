@@ -1,0 +1,45 @@
+{
+  "registrationScopes": [
+    {
+      "scopeType": "list",
+      "siteUrl": "https://onprem.contoso.local/sites/workflows",
+      "listName": "Tasks",
+      "enabled": true,
+      "route": {
+        "eventTypeFilter": [
+          "ItemAdded",
+          "ItemUpdated"
+        ],
+        "targetQueue": "sp-events",
+        "workflowRouteKey": "tasks-v1"
+      }
+    },
+    {
+      "scopeType": "web",
+      "siteUrl": "https://onprem.contoso.local/sites/operations",
+      "enabled": true,
+      "route": {
+        "eventTypeFilter": [
+          "ItemAdded",
+          "ItemUpdated"
+        ],
+        "targetQueue": "sp-events",
+        "workflowRouteKey": "operations-default"
+      }
+    },
+    {
+      "scopeType": "listTemplate",
+      "siteUrl": "https://onprem.contoso.local/sites/hr",
+      "listTemplateId": 100,
+      "enabled": false,
+      "route": {
+        "eventTypeFilter": [
+          "ItemAdded",
+          "ItemUpdated"
+        ],
+        "targetQueue": "sp-events",
+        "workflowRouteKey": "hr-template"
+      }
+    }
+  ]
+}
